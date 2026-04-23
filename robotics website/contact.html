@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!-- Contact page -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robotics Of The World | Contact Us</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    function initialiseContactPage() {
+  const introPanel = document.getElementById("introPanel");
+
+  const confirmCookies = confirm("Would you like to enable cookies?");
+  const username = prompt("Please enter your first name:");
+  const showImage = confirm("Would you like to display the contact image again inside the page?");
+
+  let output = "";
+
+  if (username && username.trim() !== "") {
+    output += "<p>Welcome to our site <strong>" + username + "</strong>.</p>";
+  } else {
+    output += "<p>Welcome to our site <strong>Guest</strong>.</p>";
+  }
+
+  if (confirmCookies) {
+    output += "<p><strong>Cookies Policy:</strong> Cookies have been enabled.</p>";
+  } else {
+    output += "<p><strong>Cookies Policy:</strong> Cookies have been disabled.</p>";
+  }
+
+  if (showImage) {
+    output += "<img src='./images/contact-robot.avif' alt='Additional robotics contact support image' style='width:100%; border-radius:6px; margin-top:12px;'>";
+  } else {
+    output += "<p>The additional image is not displayed.</p>";
+  }
+
+  introPanel.innerHTML = output;
+}
+
+
+    function validationCheck() {
+      const name = document.getElementById("contactName").value.trim();
+      const email = document.getElementById("contactEmail").value.trim();
+      const message = document.getElementById("contactMessage").value.trim();
+
+      if (name === "") {
+        alert("Please enter your name.");
+        return false;
+      }
+
+      if (email === "" || email.indexOf("@") === -1) {
+        alert("Please enter a valid email address.");
+        return false;
+      }
+
+      if (message === "") {
+        alert("Please enter a message.");
+        return false;
+      }
+
+      alert("Thank you for contacting Robotics Of The World.");
+      return false;
+    }
+
+    window.onload = initialiseContactPage;
+  </script>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="top-menu">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="research.html">Our Research</a></li>
+    <li><a href="applications.html">Applications</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <img src="./images/contact-robot.avif" alt="Contact support robotics hero image">
+  <div class="hero-overlay">
+    <h1>Contact Us</h1>
+    <p>Ask questions, share feedback, and get in touch about robotics topics covered on the site.</p>
+  </div>
+</div>
+
+<!-- Intro -->
+<div class="content">
+  <p>
+    Use this page to get in touch, ask questions about robotics content, or request further information
+    about the themes covered on the website. JavaScript interactions are used here to create simple user
+    prompts and immediate form feedback.
+  </p>
+</div>
+
+<!-- Contact form -->
+<div class="centerContent">
+  <div id="introPanel" class="message-panel"></div>
+
+  <form id="contactForm" onsubmit="return validationCheck()">
+    <label for="contactName">Name:</label>
+    <input type="text" id="contactName" name="contactName">
+
+    <label for="contactEmail">Email Address:</label>
+    <input type="email" id="contactEmail" name="contactEmail">
+
+    <label for="contactMessage">Message:</label>
+    <textarea id="contactMessage" name="contactMessage"></textarea>
+
+    <input type="submit" value="Send Message">
+  </form>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  Copyright © 2026 Robotics Of The World
+</div>
+
+</body>
+</html>
